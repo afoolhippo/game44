@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>むしむしスナップ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<main id="app">
+  <section id="titleScreen" class="screen active">
+    <img src="title.png" alt="むしむしスナップ" class="title-img" id="titleImage">
+    <div class="title-description">
+      <p>草むらの虫たちをカメラで撮ろう！</p>
+      <p>虫の種類によってポイントが違うよ。</p>
+      <p>10回のシャッターで高得点を目指そう！</p>
+    </div>
+    <button id="startBtn" class="main-btn">タップしてスタート</button>
+  </section>
+  <section id="guideScreen" class="screen" aria-label="むしずかん">
+    <h1>むしずかん</h1>
+    <p class="guide-intro">虫ごとのポイントをチェック！</p>
+    <div id="bugGrid"></div>
+    <p class="guide-note">真ん中で撮ったり、同時に何匹も撮ると<br>ボーナス点！</p>
+    <button id="gameStartBtn" class="main-btn">ゲームスタート</button>
+    <button id="guideBackBtn" class="text-btn">タイトルへ</button>
+  </section>
+  <section id="gameScreen" class="screen">
+    <div id="stage">
+      <div id="bgLayer"></div>
+      <div id="targetLayer"></div>
+      <div id="finderContainer">
+        <img src="camera_frame.png" alt="" id="cameraFrame">
+        <div id="finderHitbox"><div id="finderCross">+</div></div>
+      </div>
+      <div id="flash"></div>
+      <div id="scorePopup"></div>
+      <div id="hud"><div id="scoreText">SCORE 0</div></div>
+      <button id="backBtn">タイトルへ</button>
+      <div id="message" aria-live="polite">📸 残り 10枚</div>
+      <div id="controls">
+        <div id="dragGuide"><span class="drag-arrow">▲</span><span>上下に<br>スライド</span><span class="drag-arrow">▼</span></div>
+        <button id="shootBtn" class="shoot-btn" aria-label="シャッター">📸</button>
+      </div>
+    </div>
+  </section>
+  <section id="resultScreen" class="screen">
+    <div class="result-panel">
+      <img id="resultImage" src="result.png" alt="虫たちを撮った写真とカメラ">
+      <h1>撮影結果</h1>
+      <div id="resultScore" class="result-score"></div>
+      <div id="resultStars" class="result-stars" aria-label="星評価"></div>
+      <div id="resultTitle" class="result-title"></div>
+      <div id="resultButtons" class="result-buttons" aria-hidden="true">
+        <button id="shareBtn" class="sub-btn" disabled>Xでシェア</button>
+        <button id="registerBtn" class="sub-btn" disabled>記録を登録</button>
+        <button id="retryBtn" class="sub-btn" disabled>もう1回遊ぶ</button>
+        <button id="homeBtn" class="sub-btn" disabled>カバゲーセンへ</button>
+      </div>
+    </div>
+  </section>
+</main>
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<audio id="shutterSound" src="shutter.mp3" preload="auto"></audio>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="game.js?v=2"></script>
+</body>
+</html>
