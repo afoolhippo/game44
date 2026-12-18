@@ -33,7 +33,7 @@ function playAudio(audio, restart=false){
   try{if(restart)audio.currentTime=0;const p=audio.play();if(p)p.catch(()=>{});}catch(e){}
 }
 function stopAudio(audio){try{audio.pause();audio.currentTime=0;}catch(e){}}
-bgm.volume=.65;shutterSound.volume=.85;
+bgm.volume=.20;shutterSound.volume=.85;
 
 // PNG is the original asset name; accept WebP if the PNG is absent.
 function imageFallback(el,webp){
